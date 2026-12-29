@@ -1,0 +1,29 @@
+# Secrets
+credentials.json
+credentials.json.json
+token.json
+.env
+.env.local
+
+# Cache
+gemma_cache.json
+gemma_image_cache.json
+
+# Kaggle dataset
+data/
+*.csv
+
+# ML models
+*.joblib
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+*.log

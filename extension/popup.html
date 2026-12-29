@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishAnatomy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 380px;
+      background-color: #09090b;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #27272a;
+    }
+
+    header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    #scan {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    #scan:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    #scan:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    #scan:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #a1a1aa;
+      min-height: 18px;
+    }
+
+    #status.error {
+      color: #f87171;
+    }
+
+    #result {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .risk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: #18181b;
+      border: 1px solid #27272a;
+    }
+
+    .risk-label {
+      font-size: 12px;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .risk-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .risk-high {
+      background-color: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .risk-medium {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .risk-low {
+      background-color: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .score-card {
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .score-card .label {
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-bottom: 4px;
+    }
+
+    .score-card .value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .flags-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flags-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .flag-card {
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flag-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flag-type {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f4f4f5;
+    }
+
+    .flag-source {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #27272a;
+      color: #d4d4d8;
+      flex-shrink: 0;
+    }
+
+    .flag-quote {
+      font-size: 12px;
+      color: #a1a1aa;
+      line-height: 1.4;
+      border-left: 2px solid #3f3f46;
+      padding-left: 8px;
+      word-break: break-word;
+    }
+
+    .no-flags {
+      font-size: 12px;
+      color: #a1a1aa;
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡 PhishAnatomy</h1>
+  </header>
+
+  <button id="scan" type="button">Scan this email</button>
+  <div id="status"></div>
+  <div id="result"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
